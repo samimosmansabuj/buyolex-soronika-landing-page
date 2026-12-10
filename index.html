@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>BuyolexLab • স্মৃতি স্বরণিকা</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+
+<body>
+
+    <!-- ----- PAGE CONTENT ----- -->
+    <div class="container" id="pageContent" style="display:none">
+
+        <div class="brand-header">
+            <span>BuyolexLab Premium</span>
+            <h1>স্মৃতি চিরন্তন</h1>
+        </div>
+
+        <div class="main-card">
+            <div class="visual-side">
+                <img id="mainImage" src="" alt="Sample" />
+                <div class="visual-tag">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    <span id="visualTagText"></span>
+                </div>
+            </div>
+
+            <div class="content-side">
+
+                <div class="intro-text">
+                    <h2 id="mainTitle"></h2>
+                    <p id="mainDesc"></p>
+                </div>
+
+                <div class="selector-area">
+                    <span class="selector-label">ডিজাইন নির্বাচন করুন</span>
+                    <div class="choices-grid" id="choicesGrid"></div>
+                </div>
+
+                <div class="mode-area" id="heroModeArea" style="display:none">
+                    <div class="mode-toggle" id="heroModeToggle">
+                        <button type="button" data-custom="0">স্ট্যান্ডার্ড</button>
+                        <button type="button" data-custom="1">কাস্টমাইজড</button>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <div class="price-tag">
+                        <span class="lbl">মূল্য (ডেলিভারি চার্জ প্রযোজ্য)</span>
+                        <span class="val"><del id="heroOldPrice"></del> <span id="heroPrice"></span></span>
+                    </div>
+
+                    <button class="btn-primary" id="openModalBtn">
+                        <span>অর্ডার করুন</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="chat-links">
+                        <a href="#" id="heroMessenger" target="_blank" rel="noopener" class="chat-pill ms-pill">Messenger</a>
+                        <a href="#" id="heroWhatsApp" target="_blank" rel="noopener" class="chat-pill wa-pill">WhatsApp</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ----- ORDER MODAL ----- -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-card" id="modalCard">
+            <div class="modal-header">
+                <h3 id="modalTitle">অর্ডার ফর্ম</h3>
+                <button type="button" class="close-btn" id="closeModalBtn">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="orderForm" novalidate>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="name">আপনার নাম</label>
+                            <input type="text" id="name" name="name" placeholder="পূর্ণ নাম" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">মোবাইল নাম্বার</label>
+                            <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" inputmode="numeric" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group full-width">
+                            <label for="whatsapp">WhatsApp (ডিজাইন দেখার জন্য)</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="01XXXXXXXXX" inputmode="numeric" required>
+                        </div>
+                    </div>
+
+                    <div class="mode-area" id="modalModeArea" style="display:none">
+                        <div class="mode-toggle" id="modalModeToggle">
+                            <button type="button" data-custom="0">স্ট্যান্ডার্ড</button>
+                            <button type="button" data-custom="1">কাস্টমাইজড</button>
+                        </div>
+                    </div>
+
+                    <div id="dynamicFields"></div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="deliverydistrict">জেলা</label>
+                            <select id="deliverydistrict" name="district" required>
+                                <option value="" selected disabled>জেলা নির্বাচন করুন</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="quantity">পরিমাণ</label>
+                            <div class="qty-control">
+                                <button type="button" id="qtyMinus">−</button>
+                                <span id="qtyValue">1</span>
+                                <button type="button" id="qtyPlus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group full-width">
+                            <label for="address">ডেলিভারি ঠিকানা</label>
+                            <input type="text" id="address" name="address" placeholder="বাড়ি/রোড/এরিয়া/থানা" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="deliveryType">ডেলিভারি টাইপ</label>
+                            <select id="deliveryType" name="deliveryType">
+                                <option value="home">হোম ডেলিভারি</option>
+                                <option value="branch">সুন্দরবন কুরিয়ার (শাখা)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="receiver">প্রাপক (যদি গিফট হয়)</label>
+                            <input type="text" id="receiver" name="receiver" placeholder="নাম (ঐচ্ছিক)">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group full-width">
+                            <label for="note">অতিরিক্ত নির্দেশনা (ঐচ্ছিক)</label>
+                            <textarea id="note" name="note" rows="2" placeholder="ডেলিভারি টাইম বা অন্য কিছু লিখুন"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- ----- ORDER SUMMARY ----- -->
+                    <div class="order-summary">
+                        <div class="summary-line"><span id="sumItemLabel">পণ্য</span><strong>৳<span id="sumSubtotal">0</span></strong></div>
+                        <div class="summary-line" id="sumCustomRow" style="display:none"><span>কাস্টমাইজেশন (প্রতি ইউনিট)</span><strong>৳<span id="sumCustom">0</span></strong></div>
+                        <div class="summary-line"><span>ডেলিভারি চার্জ <small id="sumDeliveryHint"></small></span><strong>৳<span id="sumDelivery">0</span></strong></div>
+                        <div class="summary-line" id="sumCouponRow" style="display:none"><span>কুপন ছাড়</span><strong>−৳<span id="sumCoupon">0</span></strong></div>
+                        <div class="summary-line total"><span>সর্বমোট</span><strong>৳<span id="sumTotal">0</span></strong></div>
+                    </div>
+
+                    <!-- ----- COUPON ----- -->
+                    <div class="coupon-box">
+                        <div class="coupon-row">
+                            <input type="text" id="couponCodeInput" placeholder="কুপন কোড" autocomplete="off">
+                            <button type="button" id="applyCouponBtn">Apply</button>
+                        </div>
+                        <div id="couponMessage" class="coupon-message"></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="agreeCheck">
+                    <label for="agreeCheck">আমি নিশ্চিত করছি যে উপরের তথ্য সঠিক। ডিজাইনার আমার WhatsApp এ যোগাযোগ
+                        করবেন।</label>
+                </div>
+                <button type="button" class="btn-confirm" id="confirmOrderBtn">অর্ডার কনফার্ম করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ----- PAGE LOADER ----- -->
+    <div id="pageLoader" class="overlay hidden">
+        <div class="loader-container">
+            <div class="spinner"></div>
+            <p class="loader-text">অর্ডার প্রসেসিং হচ্ছে... দয়া করে অপেক্ষা করুন</p>
+        </div>
+    </div>
+
+    <!-- ----- LOAD ERROR ----- -->
+    <div id="productError" class="overlay hidden">
+        <div class="loader-container">
+            <div class="spinner"></div>
+            <p class="loader-text">পেজ লোড হচ্ছে না। আবার চেষ্টা করা হচ্ছে...</p>
+        </div>
+    </div>
+
+    <!-- ----- SCRIPTS ----- -->
+    <script src="env.js?v=1"></script>
+    <script src="js/config.js?v=1"></script>
+    <script src="js/tracking.js?v=1"></script>
+    <script src="js/activity-tracker.js?v=1"></script>
+    <script src="js/marketing.js?v=1"></script>
+    <script src="js/blockOtp.js?v=1"></script>
+    <script src="js/orderBill.js?v=1"></script>
+    <script src="js/script.js?v=1"></script>
+    <script src="js/custom.js?v=1"></script>
+</body>
+
+</html>

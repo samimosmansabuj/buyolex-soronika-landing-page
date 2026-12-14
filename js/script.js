@@ -145,6 +145,9 @@ function setImage(img, candidates, alt) {
         }
         img.style.visibility = "";
         img.src = src;
+        if (img.id === "mainImage" && img.parentElement) {
+            img.parentElement.style.setProperty("--bg-img", "url(" + JSON.stringify(src) + ")");
+        }
     };
     img.alt = alt || "";
     img.onerror = next;
